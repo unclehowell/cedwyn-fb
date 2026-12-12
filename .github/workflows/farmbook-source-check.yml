@@ -1,0 +1,36 @@
+name: Farmbook source checks
+
+on:
+  pull_request:
+    paths:
+      - "site/**"
+      - "site2/**"
+      - "check.mjs"
+      - "tests/**"
+      - ".github/workflows/farmbook-source-check.yml"
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "site2/**"
+      - "check.mjs"
+      - "tests/**"
+      - ".github/workflows/farmbook-source-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  source-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate Farm Album
+        run: node check.mjs
+      - name: Validate Farmbook 2
+        run: node check.mjs site2
+      - name: Validate Grievous loss sharing metadata
+        run: node --test tests/grievous-loss-share.test.js
