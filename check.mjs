@@ -26,6 +26,19 @@ for(const a of posts){ if(!/<details class="sp-src"><summary>Source<\/summary>/.
 if(posts.length<40) errors.push('too few posts: '+posts.length);
 if(!/id="fb-rings-data"/.test(idx)) errors.push('index: no stories rail');
 for(const f of ls('img/social/')){ const n=readFileSync(new URL('img/social/'+f,dir)).length; if(n>200*1024) errors.push('image over 200 KB: '+f); }
+if(!NOW){
+  const item=read('n/n-1974-11-19-grievous-loss.html');
+  const itemCanonical='https://bucklerfamily.estate/fb/n/n-1974-11-19-grievous-loss';
+  const itemImage='https://bucklerfamily.estate/fb/img/social/westernmail-masthead-1869.webp';
+  if(!item.includes('<link rel="canonical" href="'+itemCanonical+'">')) errors.push('grievous-loss: canonical URL does not match the root-domain article route');
+  if(!item.includes('<meta property="og:url" content="'+itemCanonical+'">')) errors.push('grievous-loss: Open Graph URL does not match canonical URL');
+  if(!item.includes('<meta name="twitter:card" content="summary_large_image">')) errors.push('grievous-loss: Twitter large-image card missing');
+  if(!item.includes('<meta name="twitter:title"')) errors.push('grievous-loss: Twitter title missing');
+  if(!item.includes('<meta name="twitter:description"')) errors.push('grievous-loss: Twitter description missing');
+  if(!item.includes('<meta name="twitter:image" content="'+itemImage+'">')) errors.push('grievous-loss: Twitter image is not the root-domain Western Mail asset');
+  if(!item.includes('<meta property="og:image" content="'+itemImage+'">')) errors.push('grievous-loss: Open Graph image is not the root-domain Western Mail asset');
+}
+
 for(const pg of ['friends.html','profiles.html']){ const fr=read(pg); const frl=[...fr.matchAll(/class="fr-a" href="u\/([^".#]+)\.html/g)].map(m=>m[1]);
   if(frl.length<30) errors.push(pg+': too few contacts '+frl.length);
   for(const s of frl){ if(!existsSync(new URL('u/'+s+'.html',dir))) errors.push(pg+': card links to missing profile u/'+s+'.html'); } }
