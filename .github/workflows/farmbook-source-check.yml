@@ -33,4 +33,4 @@ jobs:
       - name: Validate Farmbook 2
         run: node check.mjs site2
       - name: Validate Grievous loss sharing metadata
-        run: node --test tests/grievous-loss-share.test.js
+        run: node --test tests/grievous-loss-share.test.js tests/billy-buckler-date.test.js
